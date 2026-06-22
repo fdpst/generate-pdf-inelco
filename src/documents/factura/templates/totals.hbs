@@ -1,0 +1,67 @@
+<div class="page-totals">
+  {{#if obra}}
+    <div class="obra-line">Obra: {{obra.nro_orden}}{{#if obra.nombre}} – {{obra.nombre}}{{/if}}</div>
+  {{/if}}
+
+  <div class="totals-row">
+    <div class="totals-iva-block">
+      {{#if (eq totales.modo "sin_iva")}}
+        <table class="totals-breakdown">
+          <tr class="totals-head">
+            <td>Base imponible</td>
+          </tr>
+          <tr class="totals-values">
+            <td>{{totales.base_imponible_fmt}}</td>
+          </tr>
+        </table>
+      {{else if (eq totales.modo "iva_unico")}}
+        <table class="totals-breakdown">
+          <tr class="totals-head">
+            <td>Base imponible</td>
+            <td>% IVA</td>
+            <td>Total IVA</td>
+          </tr>
+          <tr class="totals-values">
+            <td>{{totales.base_imponible_fmt}}</td>
+            <td>{{totales.porcentaje_iva_fmt}}</td>
+            <td>{{totales.total_iva_fmt}}</td>
+          </tr>
+        </table>
+      {{else}}
+        <table class="totals-breakdown">
+          <tr class="totals-head">
+            <td>Base imponible</td>
+            <td>% IVA</td>
+            <td>Total IVA</td>
+          </tr>
+          {{#each totales.ivas_agrupados}}
+            <tr class="totals-values">
+              <td>{{base_imponible_fmt}}</td>
+              <td>{{porcentaje_fmt}}</td>
+              <td>{{total_iva_fmt}}</td>
+            </tr>
+          {{/each}}
+          {{#if totales.show_resumen_iva}}
+            <tr class="totals-values totals-summary">
+              <td></td>
+              <td>Total IVA</td>
+              <td>{{totales.total_iva_fmt}}</td>
+            </tr>
+          {{/if}}
+        </table>
+      {{/if}}
+    </div>
+
+    <div class="totals-grand-box">
+      <div class="totals-grand-label">TOTAL</div>
+      <div class="totals-grand-amount">{{totales.total_con_iva_fmt}} €</div>
+    </div>
+  </div>
+
+  {{#if observaciones}}
+    <div class="observaciones">
+      <strong>Observaciones:</strong><br>
+      {{observaciones}}
+    </div>
+  {{/if}}
+</div>

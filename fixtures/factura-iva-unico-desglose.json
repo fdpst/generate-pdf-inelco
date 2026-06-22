@@ -1,0 +1,51 @@
+{
+  "document_type": "factura",
+  "options": {
+    "paper": "A4",
+    "orientation": "portrait",
+    "margin_top": "30px",
+    "margin_right": "40px",
+    "margin_bottom": "52px",
+    "margin_left": "40px"
+  },
+  "data": {
+    "titulo": "Factura",
+    "cabecera": {
+      "numero": "B 58",
+      "fecha_formateada": "12/06/2026",
+      "logo_base64": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwAA8A/9k="
+    },
+    "empresa": {
+      "nombre": "ELECTROTECNIA INELCO, S.L.",
+      "cif": "B54830138",
+      "direccion": "Polígono Industrial Carrús",
+      "ciudad": "Elche",
+      "cp": "03206",
+      "provincia": "Alicante",
+      "pie_legal": "ELECTROTECNIA INELCO, S.L. Inscrita en el Registro Mercantil de Alicante."
+    },
+    "cliente": {
+      "razon_social": "PROMOANTILLA 222 SL",
+      "cif": "B53671731",
+      "direccion": "c/ Angel 2",
+      "ciudad": "Elche",
+      "codigo_postal": "03201",
+      "provincia": "Alicante"
+    },
+    "obra": { "nro_orden": "PS4001", "nombre": "61 viviendas Elche" },
+    "lineas": [
+      { "descripcion": "Línea prueba", "precio": 100, "cantidad": 1, "dcto": 0, "total": 100 }
+    ],
+    "totales": {
+      "modo": "desglose_iva",
+      "base_imponible": 24662.04,
+      "total_iva": 5179.03,
+      "total_con_iva": 29841.07,
+      "moneda": "EUR",
+      "ivas_agrupados": [
+        { "porcentaje": 21, "base_imponible": 24662.04, "total_iva": 5179.03 }
+      ]
+    },
+    "observaciones": "Transferencia | ES2800813138210001112019"
+  }
+}

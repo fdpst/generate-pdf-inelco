@@ -1,0 +1,26 @@
+<table class="full-width page-parties" cellspacing="0" cellpadding="0">
+  <tr>
+    <td width="50%">
+      <div class="text-uppercase pa-4 bg-primary font-size-14">
+        <strong>{{cliente.razon_social}}</strong><br>
+        <span class="font-size-12">
+          {{#each cliente.direccion_completa}}
+            {{this}}<br>
+          {{/each}}
+          {{#if cliente.cif}}cif: {{cliente.cif}}{{/if}}
+        </span>
+      </div>
+    </td>
+    <td width="50%">
+      <div class="font-size-12" style="margin-left: 8%;">
+        {{#each empresa.direccion_completa}}
+          {{this}}<br>
+        {{/each}}
+        {{empresa.cif}}<br>
+        {{#if empresa.telefono}}Teléfono: {{empresa.telefono}}<br>{{/if}}
+        {{#if empresa.email}}email: {{empresa.email}}<br>{{/if}}
+        {{#if empresa.web}}web: {{empresa.web}}{{/if}}
+      </div>
+    </td>
+  </tr>
+</table>

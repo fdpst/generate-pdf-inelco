@@ -1,0 +1,338 @@
+{
+  "document_type": "factura",
+  "options": {
+    "paper": "A4",
+    "orientation": "portrait",
+    "margin_top": "30px",
+    "margin_right": "40px",
+    "margin_bottom": "52px",
+    "margin_left": "40px"
+  },
+  "meta": {
+    "document_id": 103,
+    "reference": "B 58",
+    "generated_at": "2026-06-12T10:30:00+02:00"
+  },
+  "data": {
+    "titulo": "Factura",
+    "es_nota_credito": false,
+    "cabecera": {
+      "numero": "B 58",
+      "serie": "B",
+      "fecha": "2026-06-12",
+      "fecha_formateada": "12/06/2026",
+      "logo_base64": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwAA8A/9k="
+    },
+    "empresa": {
+      "nombre": "ELECTROTECNIA INELCO, S.L.",
+      "cif": "B54830138",
+      "direccion": "Polígono Industrial Carrús C/ Monovar 58 Nave A5",
+      "ciudad": "Elche",
+      "cp": "03206",
+      "provincia": "Alicante",
+      "telefono": "636475346",
+      "email": "administracion@inelcoelectrotecnia.com",
+      "web": "www.inelcoelectrotecnia.com",
+      "pie_legal": "ELECTROTECNIA INELCO, S.L. Inscrita en el Registro Mercantil de Alicante, Tomo 3823, Folio 74, Hoja Nº A-142857, inscripción 1ª."
+    },
+    "cliente": {
+      "razon_social": "PROMOANTILLA 222 SL",
+      "nombre_comercial": "PROMOANTILLA 222",
+      "cif": "B53671731",
+      "direccion": "c/ Angel 2",
+      "ciudad": "Elche",
+      "codigo_postal": "03201",
+      "provincia": "Alicante"
+    },
+    "obra": {
+      "nro_orden": "PS4001",
+      "nombre": "61 viviendas Elche"
+    },
+    "lineas": [
+      {
+        "descripcion": "1. CERTIFICACIÓN JUNIO, RESIDENCIAL 61 VIVIENDAS CON GARAJES Y TRASTEROS",
+        "precio": 738.59,
+        "cantidad": -1,
+        "dcto": 0,
+        "subtotal": -738.59,
+        "total": -738.59
+      },
+      {
+        "descripcion": "2. Sector E15 C/Antonio Bueno Vallejo, 11 con C/Pintor de Juanes, 16, Elche",
+        "precio": 3794.63,
+        "cantidad": 47,
+        "dcto": 0,
+        "subtotal": 178347.61,
+        "total": 178347.61
+      },
+      {
+        "descripcion": "3. 5. BANDEJA VARILLA ZINCADA 200X100",
+        "precio": 2738.84,
+        "cantidad": 3,
+        "dcto": 0,
+        "subtotal": 8216.52,
+        "total": 8216.52
+      },
+      {
+        "descripcion": "4. Instalación de bandeja metálica de varilla zincada de 200x100, según memoria adjunta y planos. Totalmente instalado según normativa vigente y en correcto funcionamiento.",
+        "precio": 4250.49,
+        "cantidad": 52,
+        "dcto": 0,
+        "subtotal": 221025.48,
+        "total": 221025.48
+      },
+      {
+        "descripcion": "5. 9. BANDEJA VARILLA ZINCADA 150X60",
+        "precio": 1649.97,
+        "cantidad": 67,
+        "dcto": 0,
+        "subtotal": 110547.99,
+        "total": 110547.99
+      },
+      {
+        "descripcion": "6. 48. INFRAESTRUCTURA - Instalación infraestructura según memoria adjunta y planos.",
+        "precio": 184.22,
+        "cantidad": 53,
+        "dcto": 0,
+        "subtotal": 9763.66,
+        "total": 9763.66
+      },
+      {
+        "descripcion": "7. 36. PUNTO DE LUZ LED - Instalación punto de pantalla led 1.20cm 440 lúmenes, bajo tubo rígido.",
+        "precio": 4491.18,
+        "cantidad": 79,
+        "dcto": 0,
+        "subtotal": 354803.22,
+        "total": 354803.22
+      },
+      {
+        "descripcion": "8. 37. PUNTO DE LUZ EMERGENCIA - Instalación punto de emergencia estanca de 300 lúmenes.",
+        "precio": 3430.98,
+        "cantidad": -1,
+        "dcto": 0,
+        "subtotal": -3430.98,
+        "total": -3430.98
+      },
+      {
+        "descripcion": "9. 42. BANDEJA PERFORADA PVC CON TAPA 300X60",
+        "precio": 4836.99,
+        "cantidad": 3,
+        "dcto": 0,
+        "subtotal": 14510.97,
+        "total": 14510.97
+      },
+      {
+        "descripcion": "10. 16. TUBO CORRUGADO DOBLE CAPA PVC 40mm - Instalación según memoria y planos.",
+        "precio": 4815.19,
+        "cantidad": 73,
+        "dcto": 0,
+        "subtotal": 351508.87,
+        "total": 351508.87
+      },
+      {
+        "descripcion": "11. Certificación anterior N/Fact. B4-B13-B32-B48",
+        "precio": 2006.84,
+        "cantidad": 16,
+        "dcto": 0,
+        "subtotal": 32109.44,
+        "total": 32109.44
+      },
+      {
+        "descripcion": "12. CERTIFICACIÓN JUNIO, RESIDENCIAL 61 VIVIENDAS CON GARAJES Y TRASTEROS",
+        "precio": 1732.44,
+        "cantidad": 18,
+        "dcto": 0,
+        "subtotal": 31183.92,
+        "total": 31183.92
+      },
+      {
+        "descripcion": "13. Sector E15 C/Antonio Bueno Vallejo, 11 con C/Pintor de Juanes, 16, Elche",
+        "precio": 3647.79,
+        "cantidad": 15,
+        "dcto": 0,
+        "subtotal": 54716.85,
+        "total": 54716.85
+      },
+      {
+        "descripcion": "14. 5. BANDEJA VARILLA ZINCADA 200X100",
+        "precio": 339.58,
+        "cantidad": 74,
+        "dcto": 0,
+        "subtotal": 25128.92,
+        "total": 25128.92
+      },
+      {
+        "descripcion": "15. Instalación de bandeja metálica de varilla zincada de 200x100, según memoria adjunta y planos. Totalmente instalado según normativa vigente y en correcto funcionamiento.",
+        "precio": 3015.71,
+        "cantidad": -1,
+        "dcto": 0,
+        "subtotal": -3015.71,
+        "total": -3015.71
+      },
+      {
+        "descripcion": "16. 9. BANDEJA VARILLA ZINCADA 150X60",
+        "precio": 3904.07,
+        "cantidad": 33,
+        "dcto": 0,
+        "subtotal": 128834.31,
+        "total": 128834.31
+      },
+      {
+        "descripcion": "17. 48. INFRAESTRUCTURA - Instalación infraestructura según memoria adjunta y planos.",
+        "precio": 3169.64,
+        "cantidad": 3,
+        "dcto": 0,
+        "subtotal": 9508.92,
+        "total": 9508.92
+      },
+      {
+        "descripcion": "18. 36. PUNTO DE LUZ LED - Instalación punto de pantalla led 1.20cm 440 lúmenes, bajo tubo rígido.",
+        "precio": 4663.11,
+        "cantidad": 66,
+        "dcto": 0,
+        "subtotal": 307765.26,
+        "total": 307765.26
+      },
+      {
+        "descripcion": "19. 37. PUNTO DE LUZ EMERGENCIA - Instalación punto de emergencia estanca de 300 lúmenes.",
+        "precio": 40.38,
+        "cantidad": 74,
+        "dcto": 0,
+        "subtotal": 2988.12,
+        "total": 2988.12
+      },
+      {
+        "descripcion": "20. 42. BANDEJA PERFORADA PVC CON TAPA 300X60",
+        "precio": 806.42,
+        "cantidad": 33,
+        "dcto": 0,
+        "subtotal": 26611.86,
+        "total": 26611.86
+      },
+      {
+        "descripcion": "21. 16. TUBO CORRUGADO DOBLE CAPA PVC 40mm - Instalación según memoria y planos.",
+        "precio": 1092.27,
+        "cantidad": 55,
+        "dcto": 0,
+        "subtotal": 60074.85,
+        "total": 60074.85
+      },
+      {
+        "descripcion": "22. Certificación anterior N/Fact. B4-B13-B32-B48",
+        "precio": 3333,
+        "cantidad": -1,
+        "dcto": 0,
+        "subtotal": -3333,
+        "total": -3333
+      },
+      {
+        "descripcion": "23. CERTIFICACIÓN JUNIO, RESIDENCIAL 61 VIVIENDAS CON GARAJES Y TRASTEROS",
+        "precio": 2310.66,
+        "cantidad": 36,
+        "dcto": 0,
+        "subtotal": 83183.76,
+        "total": 83183.76
+      },
+      {
+        "descripcion": "24. Sector E15 C/Antonio Bueno Vallejo, 11 con C/Pintor de Juanes, 16, Elche",
+        "precio": 4103.7,
+        "cantidad": 33,
+        "dcto": 0,
+        "subtotal": 135422.1,
+        "total": 135422.1
+      },
+      {
+        "descripcion": "25. 5. BANDEJA VARILLA ZINCADA 200X100",
+        "precio": 2087.85,
+        "cantidad": 61,
+        "dcto": 0,
+        "subtotal": 127358.85,
+        "total": 127358.85
+      },
+      {
+        "descripcion": "26. Instalación de bandeja metálica de varilla zincada de 200x100, según memoria adjunta y planos. Totalmente instalado según normativa vigente y en correcto funcionamiento.",
+        "precio": 101.49,
+        "cantidad": 40,
+        "dcto": 0,
+        "subtotal": 4059.6,
+        "total": 4059.6
+      },
+      {
+        "descripcion": "27. 9. BANDEJA VARILLA ZINCADA 150X60",
+        "precio": 493.84,
+        "cantidad": 1,
+        "dcto": 0,
+        "subtotal": 493.84,
+        "total": 493.84
+      },
+      {
+        "descripcion": "28. 48. INFRAESTRUCTURA - Instalación infraestructura según memoria adjunta y planos.",
+        "precio": 2142.71,
+        "cantidad": 38,
+        "dcto": 0,
+        "subtotal": 81422.98,
+        "total": 81422.98
+      },
+      {
+        "descripcion": "29. 36. PUNTO DE LUZ LED - Instalación punto de pantalla led 1.20cm 440 lúmenes, bajo tubo rígido.",
+        "precio": 1254.3,
+        "cantidad": -1,
+        "dcto": 0,
+        "subtotal": -1254.3,
+        "total": -1254.3
+      },
+      {
+        "descripcion": "30. 37. PUNTO DE LUZ EMERGENCIA - Instalación punto de emergencia estanca de 300 lúmenes.",
+        "precio": 4294.49,
+        "cantidad": 54,
+        "dcto": 0,
+        "subtotal": 231902.46,
+        "total": 231902.46
+      },
+      {
+        "descripcion": "31. 42. BANDEJA PERFORADA PVC CON TAPA 300X60",
+        "precio": 2308.97,
+        "cantidad": 34,
+        "dcto": 0,
+        "subtotal": 78504.98,
+        "total": 78504.98
+      },
+      {
+        "descripcion": "32. 16. TUBO CORRUGADO DOBLE CAPA PVC 40mm - Instalación según memoria y planos.",
+        "precio": 138.46,
+        "cantidad": 54,
+        "dcto": 0,
+        "subtotal": 7476.84,
+        "total": 7476.84
+      }
+    ],
+    "totales": {
+      "modo": "desglose_iva",
+      "base_imponible": 24662.04,
+      "total_iva": 5179.03,
+      "total_con_iva": 29841.07,
+      "moneda": "EUR",
+      "ivas_agrupados": [
+        {
+          "porcentaje": 10,
+          "base_imponible": 5000,
+          "total_iva": 500
+        },
+        {
+          "porcentaje": 21,
+          "base_imponible": 19662.04,
+          "total_iva": 4129.03
+        }
+      ]
+    },
+    "observaciones": "Transferencia | ES2800813138210001112019",
+    "layout": {
+      "repetir_cabecera_en_todas_las_paginas": true,
+      "repetir_pie_legal_en_todas_las_paginas": true,
+      "totales_solo_ultima_pagina": true,
+      "totales_posicion": "inferior",
+      "zona_reservada_pie_legal_mm": 18,
+      "zona_reservada_cabecera_mm": 45
+    }
+  }
+}

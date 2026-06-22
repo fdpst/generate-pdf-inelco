@@ -1,0 +1,63 @@
+{
+  "document_type": "factura",
+  "options": {
+    "paper": "A4",
+    "orientation": "portrait",
+    "margin_top": "30px",
+    "margin_right": "40px",
+    "margin_bottom": "52px",
+    "margin_left": "40px"
+  },
+  "meta": {
+    "document_id": 200,
+    "reference": "NC 5"
+  },
+  "data": {
+    "titulo": "Nota de crédito",
+    "es_nota_credito": true,
+    "cabecera": {
+      "numero": "NC 5",
+      "fecha_formateada": "01/06/2026",
+      "logo_base64": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwAA8A/9k="
+    },
+    "empresa": {
+      "nombre": "ELECTROTECNIA INELCO, S.L.",
+      "cif": "B54830138",
+      "direccion": "Polígono Industrial Carrús C/ Monovar 58 Nave A5",
+      "ciudad": "Elche",
+      "cp": "03206",
+      "provincia": "Alicante",
+      "telefono": "636475346",
+      "email": "administracion@inelcoelectrotecnia.com",
+      "web": "www.inelcoelectrotecnia.com",
+      "pie_legal": "ELECTROTECNIA INELCO, S.L. Inscrita en el Registro Mercantil de Alicante, Tomo 3823, Folio 74, Hoja Nº A-142857, inscripción 1ª."
+    },
+    "cliente": {
+      "razon_social": "PROMOANTILLA 222 SL",
+      "nombre_comercial": "PROMOANTILLA 222",
+      "cif": "B53671731",
+      "direccion": "c/ Angel 2",
+      "ciudad": "Elche",
+      "codigo_postal": "03201",
+      "provincia": "Alicante"
+    },
+    "obra": null,
+    "lineas": [
+      {
+        "descripcion": "Abono por devolución material",
+        "precio": 1500,
+        "cantidad": -1,
+        "dcto": 0,
+        "subtotal": -1500,
+        "total": -1500
+      }
+    ],
+    "totales": {
+      "modo": "sin_iva",
+      "base_imponible": -1500,
+      "total_con_iva": -1500,
+      "moneda": "EUR"
+    },
+    "observaciones": null
+  }
+}

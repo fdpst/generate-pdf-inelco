@@ -1,0 +1,24 @@
+<table class="full-width page-header" cellspacing="0" cellpadding="0">
+  <tr>
+    <td width="50%" style="vertical-align: top;">
+      <h3 class="mb-0 border-right text-left">{{titulo}}</h3>
+      <table class="full-width text-left font-size-14 text-bold" style="margin-top: 4px;">
+        <tr>
+          <td class="text-left" width="50%">
+            <strong>Número</strong><br>
+            {{cabecera.numero}}
+          </td>
+          <td class="text-left" width="50%">
+            <strong>Fecha</strong><br>
+            {{cabecera.fecha_formateada}}
+          </td>
+        </tr>
+      </table>
+    </td>
+    <td width="50%" style="vertical-align: top; text-align: center;">
+      {{#if cabecera.logo_base64}}
+        <img class="logo" src="{{cabecera.logo_base64}}" alt="Logo">
+      {{/if}}
+    </td>
+  </tr>
+</table>

@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  pdf-service:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PDF_SERVICE_TOKEN=${PDF_SERVICE_TOKEN:-token-secreto-compartido}
+      - PDF_SERVICE_TIMEOUT=60
+      - MAX_HTML_SIZE=5242880
+      - MAX_CONCURRENT=5
+      - RATE_LIMIT=60
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2G
