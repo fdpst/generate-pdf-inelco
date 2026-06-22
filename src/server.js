@@ -14,6 +14,8 @@ const MAX_CONCURRENT = parseInt(process.env.MAX_CONCURRENT || '5', 10);
 const RATE_LIMIT = parseInt(process.env.RATE_LIMIT || '60', 10);
 const VERSION = '1.1.2';
 const BUILD_ID = '2026-06-22-print-probe-fix';
+/** Cambia al tocar lógica de negocio (prepare, estilos, etc.) para verificar despliegue real */
+const CODE_TAG = 'dcto-blank-v1';
 
 const app = express();
 const limitConcurrency = createConcurrencyLimiter(MAX_CONCURRENT);
@@ -43,6 +45,8 @@ app.get('/api/v1/health', (_req, res) => {
     status: 'ok',
     version: VERSION,
     build: BUILD_ID,
+    code_tag: CODE_TAG,
+    pid: process.pid,
     engine: 'chromium',
     modes: ['html', 'data'],
     document_types: ['factura'],
@@ -125,6 +129,10 @@ app.post('/api/v1/generate', auth, async (req, res) => {
     res.set({
       'Content-Type': 'application/pdf',
       'Content-Length': pdfBuffer.length,
+      'X-PDF-Build': BUILD_ID,
+      'X-PDF-Code-Tag': CODE_TAG,
+      'X-PDF-Mode': mode,
+      'X-PDF-PID': String(process.pid),
     });
     res.send(pdfBuffer);
   } catch (error) {

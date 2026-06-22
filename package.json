@@ -6,6 +6,7 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
+    "start:clean": "node scripts/kill-port.js 3000 && node src/server.js",
     "dev": "node --watch src/server.js",
     "setup": "npx puppeteer browsers install chrome",
     "test:html": "node scripts/test-local.js",

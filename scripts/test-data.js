@@ -41,6 +41,14 @@ if (!response.ok) {
   process.exit(1);
 }
 
+console.log('Cabeceras del servicio:');
+for (const key of ['x-pdf-build', 'x-pdf-code-tag', 'x-pdf-mode', 'x-pdf-pid']) {
+  const value = response.headers.get(key);
+  if (value) {
+    console.log(`  ${key}: ${value}`);
+  }
+}
+
 const pdf = Buffer.from(await response.arrayBuffer());
 writeFileSync(resolve(outputPath), pdf);
 
