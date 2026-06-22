@@ -1,3 +1,5 @@
+import { PAGE_SAFETY_PX } from '../../utils/pageSize.js';
+
 export const FACTURA_STYLES = `
   * { box-sizing: border-box; }
   html, body {
@@ -16,8 +18,6 @@ export const FACTURA_STYLES = `
     overflow: hidden;
     page-break-after: always;
     break-after: page;
-    page-break-inside: avoid;
-    break-inside: avoid;
   }
   .page:last-child {
     page-break-after: auto;
@@ -78,9 +78,13 @@ export const FACTURA_STYLES = `
     font-size: 18px;
   }
   .page-header .logo {
-    width: 300px;
-    max-width: 100%;
+    display: block;
+    width: auto;
+    max-width: 300px;
+    max-height: 72px;
     height: auto;
+    object-fit: contain;
+    margin: 0 auto;
   }
   .page-parties {
     margin-top: 8px;
@@ -168,6 +172,7 @@ export function buildDocumentStyles(options = {}) {
   const pageSize = landscape ? 'A4 landscape' : 'A4';
   const pageWidth = landscape ? '297mm' : '210mm';
   const pageHeight = landscape ? '210mm' : '297mm';
+  const pageHeightSafetyMm = ((PAGE_SAFETY_PX / 96) * 25.4).toFixed(2);
   const mt = options.margin_top || '30px';
   const mr = options.margin_right || '40px';
   const mb = options.margin_bottom || '52px';
@@ -181,7 +186,7 @@ export function buildDocumentStyles(options = {}) {
     ${FACTURA_STYLES}
     .page {
       width: ${pageWidth};
-      height: ${pageHeight};
+      height: calc(${pageHeight} - ${pageHeightSafetyMm}mm);
       padding: ${mt} ${mr} ${mb} ${ml};
     }
   `;

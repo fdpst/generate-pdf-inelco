@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Documento</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    color: #000;
+  }
+  .page {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .page-top {
+    flex-shrink: 0;
+    margin-bottom: 12px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .page-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .page-bottom {
+    flex-shrink: 0;
+    margin-top: auto;
+    background: #fff;
+    padding-top: 8px;
+  }
+  .text-center { text-align: center; }
+  .text-left { text-align: left; }
+  .text-right { text-align: right; }
+  .text-uppercase { text-transform: uppercase; }
+  .text-bold, strong { font-weight: bold; }
+  .font-size-14 { font-size: 14px; }
+  .font-size-12 { font-size: 12px; }
+  .font-size-10 { font-size: 10px; }
+  .full-width { width: 100%; }
+  .ma-0 { margin: 0; }
+  .mb-0 { margin-bottom: 0; }
+  .bg-primary { background-color: #F2F2F2; }
+  .pa-4 { padding: 4px; }
+  .border-right { border-right: 1px solid black; }
+  .table-bordered {
+    border-collapse: collapse;
+    font-size: 12px;
+    width: 100%;
+    border: none;
+  }
+  .table-bordered th,
+  .table-bordered td {
+    padding: 4px;
+    border: none;
+    vertical-align: top;
+  }
+  .lineas-factura tbody tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .page-header {
+    margin-bottom: 12px;
+  }
+  .page-header h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .page-header .logo {
+    display: block;
+    width: auto;
+    max-width: 300px;
+    max-height: 72px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+  .page-parties {
+    margin-top: 8px;
+    margin-bottom: 12px;
+  }
+  .page-totals {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    padding-bottom: 8px;
+    padding-left: 16px;
+    margin-bottom: 4px;
+    background: #fff;
+    font-size: 12px;
+  }
+  .totals-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+  }
+  .totals-iva-block {
+    flex: 1 1 auto;
+  }
+  .totals-breakdown {
+    border-collapse: collapse;
+    font-size: 12px;
+    border: none;
+  }
+  .totals-breakdown td {
+    border: none;
+    padding: 4px 16px 4px 0;
+    vertical-align: bottom;
+  }
+  .totals-breakdown .totals-head td {
+    background-color: #F2F2F2;
+    padding: 4px 16px 4px 4px;
+    font-weight: normal;
+    text-align: left;
+  }
+  .totals-breakdown .totals-values td {
+    text-align: right;
+    padding-top: 6px;
+    padding-right: 16px;
+  }
+  .totals-breakdown .totals-summary td {
+    padding-top: 8px;
+    font-weight: bold;
+  }
+  .totals-grand-box {
+    flex-shrink: 0;
+    background-color: #F2F2F2;
+    padding: 8px 20px;
+    text-align: right;
+    min-width: 150px;
+  }
+  .totals-grand-label {
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+  .totals-grand-amount {
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .page-legal {
+    text-align: center;
+    font-size: 10px;
+    background: #fff;
+    padding-top: 8px;
+  }
+  .obra-line {
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  .observaciones {
+    margin-top: 16px;
+    font-size: 12px;
+  }
+
+    .page {
+      width: 210mm;
+      height: calc(297mm - 3.17mm);
+      padding: 30px 40px 52px 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+  <div class="page-top">
+    <table class="full-width page-header" cellspacing="0" cellpadding="0">
+  <tr>
+    <td width="50%" style="vertical-align: top;">
+      <h3 class="mb-0 border-right text-left">Factura</h3>
+      <table class="full-width text-left font-size-14 text-bold" style="margin-top: 4px;">
+        <tr>
+          <td class="text-left" width="50%">
+            <strong>Número</strong><br>
+            B 58
+          </td>
+          <td class="text-left" width="50%">
+            <strong>Fecha</strong><br>
+            12/06/2026
+          </td>
+        </tr>
+      </table>
+    </td>
+    <td width="50%" style="vertical-align: top; text-align: center;">
+        <img class="logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwAA8A/9k&#x3D;" alt="Logo">
+    </td>
+  </tr>
+</table>
+
+    <table class="full-width page-parties" cellspacing="0" cellpadding="0">
+  <tr>
+    <td width="50%">
+      <div class="text-uppercase pa-4 bg-primary font-size-14">
+        <strong>PROMOANTILLA 222 SL</strong><br>
+        <span class="font-size-12">
+            c/ Angel 2<br>
+            Elche<br>
+            03201 - Alicante<br>
+          cif: B53671731
+        </span>
+      </div>
+    </td>
+    <td width="50%">
+      <div class="font-size-12" style="margin-left: 8%;">
+          Polígono Industrial Carrús C/ Monovar 58 Nave A5<br>
+          Elche<br>
+          03206 - Alicante<br>
+        B54830138<br>
+        Teléfono: 636475346<br>
+        email: administracion@inelcoelectrotecnia.com<br>
+        web: www.inelcoelectrotecnia.com
+      </div>
+    </td>
+  </tr>
+</table>
+
+  </div>
+  <div class="page-body">
+    <table class="table-bordered lineas-factura">
+      <thead class="bg-primary">
+  <tr>
+    <th width="52%">Descripción</th>
+    <th width="12%" class="text-right">Precio</th>
+    <th width="12%" class="text-right">Cantidad</th>
+    <th width="12%" class="text-right">% Dto</th>
+    <th width="12%" class="text-right">Total</th>
+  </tr>
+</thead>
+
+      <tbody>
+        <tr>
+  <td>1. CERTIFICACIÓN JUNIO, RESIDENCIAL 61 VIVIENDAS CON GARAJES Y TRASTEROS</td>
+  <td class="text-right">738,59</td>
+  <td class="text-right">-1</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">-738,59</td>
+</tr>
+<tr>
+  <td>2. Sector E15 C/Antonio Bueno Vallejo, 11 con C/Pintor de Juanes, 16, Elche</td>
+  <td class="text-right">3794,63</td>
+  <td class="text-right">47</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">178.347,61</td>
+</tr>
+<tr>
+  <td>3. 5. BANDEJA VARILLA ZINCADA 200X100</td>
+  <td class="text-right">2738,84</td>
+  <td class="text-right">3</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">8216,52</td>
+</tr>
+<tr>
+  <td>4. Instalación de bandeja metálica de varilla zincada de 200x100, según memoria adjunta y planos. Totalmente instalado según normativa vigente y en correcto funcionamiento.</td>
+  <td class="text-right">4250,49</td>
+  <td class="text-right">52</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">221.025,48</td>
+</tr>
+<tr>
+  <td>5. 9. BANDEJA VARILLA ZINCADA 150X60</td>
+  <td class="text-right">1649,97</td>
+  <td class="text-right">67</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">110.547,99</td>
+</tr>
+<tr>
+  <td>6. 48. INFRAESTRUCTURA - Instalación infraestructura según memoria adjunta y planos.</td>
+  <td class="text-right">184,22</td>
+  <td class="text-right">53</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">9763,66</td>
+</tr>
+<tr>
+  <td>7. 36. PUNTO DE LUZ LED - Instalación punto de pantalla led 1.20cm 440 lúmenes, bajo tubo rígido.</td>
+  <td class="text-right">4491,18</td>
+  <td class="text-right">79</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">354.803,22</td>
+</tr>
+<tr>
+  <td>8. 37. PUNTO DE LUZ EMERGENCIA - Instalación punto de emergencia estanca de 300 lúmenes.</td>
+  <td class="text-right">3430,98</td>
+  <td class="text-right">-1</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">-3430,98</td>
+</tr>
+<tr>
+  <td>9. 42. BANDEJA PERFORADA PVC CON TAPA 300X60</td>
+  <td class="text-right">4836,99</td>
+  <td class="text-right">3</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">14.510,97</td>
+</tr>
+<tr>
+  <td>10. 16. TUBO CORRUGADO DOBLE CAPA PVC 40mm - Instalación según memoria y planos.</td>
+  <td class="text-right">4815,19</td>
+  <td class="text-right">73</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">351.508,87</td>
+</tr>
+<tr>
+  <td>11. Certificación anterior N/Fact. B4-B13-B32-B48</td>
+  <td class="text-right">2006,84</td>
+  <td class="text-right">16</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">32.109,44</td>
+</tr>
+<tr>
+  <td>12. CERTIFICACIÓN JUNIO, RESIDENCIAL 61 VIVIENDAS CON GARAJES Y TRASTEROS</td>
+  <td class="text-right">1732,44</td>
+  <td class="text-right">18</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">31.183,92</td>
+</tr>
+<tr>
+  <td>13. Sector E15 C/Antonio Bueno Vallejo, 11 con C/Pintor de Juanes, 16, Elche</td>
+  <td class="text-right">3647,79</td>
+  <td class="text-right">15</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">54.716,85</td>
+</tr>
+<tr>
+  <td>14. 5. BANDEJA VARILLA ZINCADA 200X100</td>
+  <td class="text-right">339,58</td>
+  <td class="text-right">74</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">25.128,92</td>
+</tr>
+<tr>
+  <td>15. Instalación de bandeja metálica de varilla zincada de 200x100, según memoria adjunta y planos. Totalmente instalado según normativa vigente y en correcto funcionamiento.</td>
+  <td class="text-right">3015,71</td>
+  <td class="text-right">-1</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">-3015,71</td>
+</tr>
+<tr>
+  <td>16. 9. BANDEJA VARILLA ZINCADA 150X60</td>
+  <td class="text-right">3904,07</td>
+  <td class="text-right">33</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">128.834,31</td>
+</tr>
+<tr>
+  <td>17. 48. INFRAESTRUCTURA - Instalación infraestructura según memoria adjunta y planos.</td>
+  <td class="text-right">3169,64</td>
+  <td class="text-right">3</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">9508,92</td>
+</tr>
+<tr>
+  <td>18. 36. PUNTO DE LUZ LED - Instalación punto de pantalla led 1.20cm 440 lúmenes, bajo tubo rígido.</td>
+  <td class="text-right">4663,11</td>
+  <td class="text-right">66</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">307.765,26</td>
+</tr>
+<tr>
+  <td>19. 37. PUNTO DE LUZ EMERGENCIA - Instalación punto de emergencia estanca de 300 lúmenes.</td>
+  <td class="text-right">40,38</td>
+  <td class="text-right">74</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">2988,12</td>
+</tr>
+<tr>
+  <td>20. 42. BANDEJA PERFORADA PVC CON TAPA 300X60</td>
+  <td class="text-right">806,42</td>
+  <td class="text-right">33</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">26.611,86</td>
+</tr>
+<tr>
+  <td>21. 16. TUBO CORRUGADO DOBLE CAPA PVC 40mm - Instalación según memoria y planos.</td>
+  <td class="text-right">1092,27</td>
+  <td class="text-right">55</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">60.074,85</td>
+</tr>
+<tr>
+  <td>22. Certificación anterior N/Fact. B4-B13-B32-B48</td>
+  <td class="text-right">3333,00</td>
+  <td class="text-right">-1</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">-3333,00</td>
+</tr>
+<tr>
+  <td>23. CERTIFICACIÓN JUNIO, RESIDENCIAL 61 VIVIENDAS CON GARAJES Y TRASTEROS</td>
+  <td class="text-right">2310,66</td>
+  <td class="text-right">36</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">83.183,76</td>
+</tr>
+<tr>
+  <td>24. Sector E15 C/Antonio Bueno Vallejo, 11 con C/Pintor de Juanes, 16, Elche</td>
+  <td class="text-right">4103,70</td>
+  <td class="text-right">33</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">135.422,10</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <div class="page-bottom">
+    
+    <div class="page-legal">
+  <p class="font-size-10 ma-0">
+      ELECTROTECNIA INELCO, S.L. Inscrita en el Registro Mercantil de Alicante, Tomo 3823, Folio 74, Hoja Nº A-142857, inscripción 1ª.
+  </p>
+</div>
+
+  </div>
+</div>
+<div class="page">
+  <div class="page-top">
+    <table class="full-width page-header" cellspacing="0" cellpadding="0">
+  <tr>
+    <td width="50%" style="vertical-align: top;">
+      <h3 class="mb-0 border-right text-left">Factura</h3>
+      <table class="full-width text-left font-size-14 text-bold" style="margin-top: 4px;">
+        <tr>
+          <td class="text-left" width="50%">
+            <strong>Número</strong><br>
+            B 58
+          </td>
+          <td class="text-left" width="50%">
+            <strong>Fecha</strong><br>
+            12/06/2026
+          </td>
+        </tr>
+      </table>
+    </td>
+    <td width="50%" style="vertical-align: top; text-align: center;">
+        <img class="logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwAA8A/9k&#x3D;" alt="Logo">
+    </td>
+  </tr>
+</table>
+
+    <table class="full-width page-parties" cellspacing="0" cellpadding="0">
+  <tr>
+    <td width="50%">
+      <div class="text-uppercase pa-4 bg-primary font-size-14">
+        <strong>PROMOANTILLA 222 SL</strong><br>
+        <span class="font-size-12">
+            c/ Angel 2<br>
+            Elche<br>
+            03201 - Alicante<br>
+          cif: B53671731
+        </span>
+      </div>
+    </td>
+    <td width="50%">
+      <div class="font-size-12" style="margin-left: 8%;">
+          Polígono Industrial Carrús C/ Monovar 58 Nave A5<br>
+          Elche<br>
+          03206 - Alicante<br>
+        B54830138<br>
+        Teléfono: 636475346<br>
+        email: administracion@inelcoelectrotecnia.com<br>
+        web: www.inelcoelectrotecnia.com
+      </div>
+    </td>
+  </tr>
+</table>
+
+  </div>
+  <div class="page-body">
+    <table class="table-bordered lineas-factura">
+      <thead class="bg-primary">
+  <tr>
+    <th width="52%">Descripción</th>
+    <th width="12%" class="text-right">Precio</th>
+    <th width="12%" class="text-right">Cantidad</th>
+    <th width="12%" class="text-right">% Dto</th>
+    <th width="12%" class="text-right">Total</th>
+  </tr>
+</thead>
+
+      <tbody>
+        <tr>
+  <td>25. 5. BANDEJA VARILLA ZINCADA 200X100</td>
+  <td class="text-right">2087,85</td>
+  <td class="text-right">61</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">127.358,85</td>
+</tr>
+<tr>
+  <td>26. Instalación de bandeja metálica de varilla zincada de 200x100, según memoria adjunta y planos. Totalmente instalado según normativa vigente y en correcto funcionamiento.</td>
+  <td class="text-right">101,49</td>
+  <td class="text-right">40</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">4059,60</td>
+</tr>
+<tr>
+  <td>27. 9. BANDEJA VARILLA ZINCADA 150X60</td>
+  <td class="text-right">493,84</td>
+  <td class="text-right">1</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">493,84</td>
+</tr>
+<tr>
+  <td>28. 48. INFRAESTRUCTURA - Instalación infraestructura según memoria adjunta y planos.</td>
+  <td class="text-right">2142,71</td>
+  <td class="text-right">38</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">81.422,98</td>
+</tr>
+<tr>
+  <td>29. 36. PUNTO DE LUZ LED - Instalación punto de pantalla led 1.20cm 440 lúmenes, bajo tubo rígido.</td>
+  <td class="text-right">1254,30</td>
+  <td class="text-right">-1</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">-1254,30</td>
+</tr>
+<tr>
+  <td>30. 37. PUNTO DE LUZ EMERGENCIA - Instalación punto de emergencia estanca de 300 lúmenes.</td>
+  <td class="text-right">4294,49</td>
+  <td class="text-right">54</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">231.902,46</td>
+</tr>
+<tr>
+  <td>31. 42. BANDEJA PERFORADA PVC CON TAPA 300X60</td>
+  <td class="text-right">2308,97</td>
+  <td class="text-right">34</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">78.504,98</td>
+</tr>
+<tr>
+  <td>32. 16. TUBO CORRUGADO DOBLE CAPA PVC 40mm - Instalación según memoria y planos.</td>
+  <td class="text-right">138,46</td>
+  <td class="text-right">54</td>
+  <td class="text-right">0,00</td>
+  <td class="text-right">7476,84</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <div class="page-bottom">
+    <div class="page-totals">
+    <div class="obra-line">Obra: PS4001 – 61 viviendas Elche</div>
+
+  <div class="totals-row">
+    <div class="totals-iva-block">
+        <table class="totals-breakdown">
+          <tr class="totals-head">
+            <td>Base imponible</td>
+            <td>% IVA</td>
+            <td>Total IVA</td>
+          </tr>
+            <tr class="totals-values">
+              <td>5000,00</td>
+              <td>10</td>
+              <td>500,00</td>
+            </tr>
+            <tr class="totals-values">
+              <td>19.662,04</td>
+              <td>21</td>
+              <td>4129,03</td>
+            </tr>
+            <tr class="totals-values totals-summary">
+              <td></td>
+              <td>Total IVA</td>
+              <td>5179,03</td>
+            </tr>
+        </table>
+          </div>
+
+    <div class="totals-grand-box">
+      <div class="totals-grand-label">TOTAL</div>
+      <div class="totals-grand-amount">29.841,07 €</div>
+    </div>
+  </div>
+
+    <div class="observaciones">
+      <strong>Observaciones:</strong><br>
+      Transferencia | ES2800813138210001112019
+    </div>
+</div>
+
+    <div class="page-legal">
+  <p class="font-size-10 ma-0">
+      ELECTROTECNIA INELCO, S.L. Inscrita en el Registro Mercantil de Alicante, Tomo 3823, Folio 74, Hoja Nº A-142857, inscripción 1ª.
+  </p>
+</div>
+
+  </div>
+</div>
+
+</body>
+</html>

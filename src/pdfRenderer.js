@@ -26,7 +26,7 @@ function normalizeOptions(options = {}) {
       left: '0',
     },
     printBackground: true,
-    preferCSSPageSize: false,
+    preferCSSPageSize: true,
   };
 }
 
