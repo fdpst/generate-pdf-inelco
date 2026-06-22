@@ -7,7 +7,7 @@ export const FACTURA_STYLES = `
     padding: 0;
   }
   body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: 'Liberation Sans', 'DejaVu Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: 12px;
     color: #000;
   }
@@ -18,6 +18,8 @@ export const FACTURA_STYLES = `
     overflow: hidden;
     page-break-after: always;
     break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid-page;
   }
   .page:last-child {
     page-break-after: auto;
@@ -36,9 +38,11 @@ export const FACTURA_STYLES = `
   }
   .page-bottom {
     flex-shrink: 0;
-    margin-top: auto;
     background: #fff;
     padding-top: 8px;
+  }
+  .page--last .page-bottom {
+    margin-top: auto;
   }
   .text-center { text-align: center; }
   .text-left { text-align: left; }
@@ -201,12 +205,6 @@ export function buildDocumentStyles(options = {}) {
       width: ${pageWidth};
       height: calc(${pageHeight} - ${pageHeightSafetyMm}mm);
       padding: ${mt} ${mr} ${mb} ${ml};
-    }
-    @media print {
-      .page {
-        page-break-inside: avoid;
-        break-inside: avoid-page;
-      }
     }
   `;
 }

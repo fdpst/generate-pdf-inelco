@@ -13,7 +13,7 @@ const REQUEST_TIMEOUT = parseInt(process.env.PDF_SERVICE_TIMEOUT || '60', 10) * 
 const MAX_CONCURRENT = parseInt(process.env.MAX_CONCURRENT || '5', 10);
 const RATE_LIMIT = parseInt(process.env.RATE_LIMIT || '60', 10);
 const VERSION = '1.1.2';
-const BUILD_ID = '2026-06-22-v2-header-fix';
+const BUILD_ID = '2026-06-22-print-probe-fix';
 
 const app = express();
 const limitConcurrency = createConcurrencyLimiter(MAX_CONCURRENT);

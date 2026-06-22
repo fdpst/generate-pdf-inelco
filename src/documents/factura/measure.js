@@ -4,7 +4,7 @@ import {
   renderDocument,
   renderPage,
 } from './render.js';
-import { getContentBox } from '../../utils/pageSize.js';
+import { getContentBox, configurePdfPage, waitForPdfLayout } from '../../utils/pageSize.js';
 
 async function measureRowHeights(page) {
   return page.$$eval('.lineas-factura tbody tr', (rows) =>
@@ -28,7 +28,7 @@ async function probePageFits(page, prepared, startIndex, count, isFirst, withTot
   });
 
   await page.setContent(probeHtml(pageHtml, options), { waitUntil: 'load' });
-  await page.evaluate(() => document.fonts?.ready);
+  await waitForPdfLayout(page);
 
   return page.evaluate(() => {
     const pageEl = document.querySelector('.page');
@@ -160,7 +160,7 @@ export async function measureFacturaLayout(page, prepared, options = {}) {
     waitUntil: 'load',
   });
 
-  await page.evaluate(() => document.fonts?.ready);
+  await waitForPdfLayout(page);
 
   const rowHeights = await measureRowHeights(page);
 

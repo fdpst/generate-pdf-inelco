@@ -15,7 +15,7 @@
     padding: 0;
   }
   body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: 'Liberation Sans', 'DejaVu Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: 12px;
     color: #000;
   }
@@ -26,6 +26,8 @@
     overflow: hidden;
     page-break-after: always;
     break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid-page;
   }
   .page:last-child {
     page-break-after: auto;
@@ -44,9 +46,11 @@
   }
   .page-bottom {
     flex-shrink: 0;
-    margin-top: auto;
     background: #fff;
     padding-top: 8px;
+  }
+  .page--last .page-bottom {
+    margin-top: auto;
   }
   .text-center { text-align: center; }
   .text-left { text-align: left; }
@@ -189,14 +193,8 @@
 
     .page {
       width: 210mm;
-      height: calc(297mm - 3.17mm);
+      height: calc(297mm - 4.23mm);
       padding: 30px 40px 52px 40px;
-    }
-    @media print {
-      .page {
-        page-break-inside: avoid;
-        break-inside: avoid-page;
-      }
     }
   </style>
 </head>
@@ -269,168 +267,168 @@
   <td>1. CERTIFICACIÓN JUNIO, RESIDENCIAL 61 VIVIENDAS CON GARAJES Y TRASTEROS</td>
   <td class="text-right">738,59</td>
   <td class="text-right">-1</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">-738,59</td>
 </tr>
 <tr>
   <td>2. Sector E15 C/Antonio Bueno Vallejo, 11 con C/Pintor de Juanes, 16, Elche</td>
   <td class="text-right">3794,63</td>
   <td class="text-right">47</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">178.347,61</td>
 </tr>
 <tr>
   <td>3. 5. BANDEJA VARILLA ZINCADA 200X100</td>
   <td class="text-right">2738,84</td>
   <td class="text-right">3</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">8216,52</td>
 </tr>
 <tr>
   <td>4. Instalación de bandeja metálica de varilla zincada de 200x100, según memoria adjunta y planos. Totalmente instalado según normativa vigente y en correcto funcionamiento.</td>
   <td class="text-right">4250,49</td>
   <td class="text-right">52</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">221.025,48</td>
 </tr>
 <tr>
   <td>5. 9. BANDEJA VARILLA ZINCADA 150X60</td>
   <td class="text-right">1649,97</td>
   <td class="text-right">67</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">110.547,99</td>
 </tr>
 <tr>
   <td>6. 48. INFRAESTRUCTURA - Instalación infraestructura según memoria adjunta y planos.</td>
   <td class="text-right">184,22</td>
   <td class="text-right">53</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">9763,66</td>
 </tr>
 <tr>
   <td>7. 36. PUNTO DE LUZ LED - Instalación punto de pantalla led 1.20cm 440 lúmenes, bajo tubo rígido.</td>
   <td class="text-right">4491,18</td>
   <td class="text-right">79</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">354.803,22</td>
 </tr>
 <tr>
   <td>8. 37. PUNTO DE LUZ EMERGENCIA - Instalación punto de emergencia estanca de 300 lúmenes.</td>
   <td class="text-right">3430,98</td>
   <td class="text-right">-1</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">-3430,98</td>
 </tr>
 <tr>
   <td>9. 42. BANDEJA PERFORADA PVC CON TAPA 300X60</td>
   <td class="text-right">4836,99</td>
   <td class="text-right">3</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">14.510,97</td>
 </tr>
 <tr>
   <td>10. 16. TUBO CORRUGADO DOBLE CAPA PVC 40mm - Instalación según memoria y planos.</td>
   <td class="text-right">4815,19</td>
   <td class="text-right">73</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">351.508,87</td>
 </tr>
 <tr>
   <td>11. Certificación anterior N/Fact. B4-B13-B32-B48</td>
   <td class="text-right">2006,84</td>
   <td class="text-right">16</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">32.109,44</td>
 </tr>
 <tr>
   <td>12. CERTIFICACIÓN JUNIO, RESIDENCIAL 61 VIVIENDAS CON GARAJES Y TRASTEROS</td>
   <td class="text-right">1732,44</td>
   <td class="text-right">18</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">31.183,92</td>
 </tr>
 <tr>
   <td>13. Sector E15 C/Antonio Bueno Vallejo, 11 con C/Pintor de Juanes, 16, Elche</td>
   <td class="text-right">3647,79</td>
   <td class="text-right">15</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">54.716,85</td>
 </tr>
 <tr>
   <td>14. 5. BANDEJA VARILLA ZINCADA 200X100</td>
   <td class="text-right">339,58</td>
   <td class="text-right">74</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">25.128,92</td>
 </tr>
 <tr>
   <td>15. Instalación de bandeja metálica de varilla zincada de 200x100, según memoria adjunta y planos. Totalmente instalado según normativa vigente y en correcto funcionamiento.</td>
   <td class="text-right">3015,71</td>
   <td class="text-right">-1</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">-3015,71</td>
 </tr>
 <tr>
   <td>16. 9. BANDEJA VARILLA ZINCADA 150X60</td>
   <td class="text-right">3904,07</td>
   <td class="text-right">33</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">128.834,31</td>
 </tr>
 <tr>
   <td>17. 48. INFRAESTRUCTURA - Instalación infraestructura según memoria adjunta y planos.</td>
   <td class="text-right">3169,64</td>
   <td class="text-right">3</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">9508,92</td>
 </tr>
 <tr>
   <td>18. 36. PUNTO DE LUZ LED - Instalación punto de pantalla led 1.20cm 440 lúmenes, bajo tubo rígido.</td>
   <td class="text-right">4663,11</td>
   <td class="text-right">66</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">307.765,26</td>
 </tr>
 <tr>
   <td>19. 37. PUNTO DE LUZ EMERGENCIA - Instalación punto de emergencia estanca de 300 lúmenes.</td>
   <td class="text-right">40,38</td>
   <td class="text-right">74</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">2988,12</td>
 </tr>
 <tr>
   <td>20. 42. BANDEJA PERFORADA PVC CON TAPA 300X60</td>
   <td class="text-right">806,42</td>
   <td class="text-right">33</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">26.611,86</td>
 </tr>
 <tr>
   <td>21. 16. TUBO CORRUGADO DOBLE CAPA PVC 40mm - Instalación según memoria y planos.</td>
   <td class="text-right">1092,27</td>
   <td class="text-right">55</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">60.074,85</td>
 </tr>
 <tr>
   <td>22. Certificación anterior N/Fact. B4-B13-B32-B48</td>
   <td class="text-right">3333,00</td>
   <td class="text-right">-1</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">-3333,00</td>
 </tr>
 <tr>
   <td>23. CERTIFICACIÓN JUNIO, RESIDENCIAL 61 VIVIENDAS CON GARAJES Y TRASTEROS</td>
   <td class="text-right">2310,66</td>
   <td class="text-right">36</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">83.183,76</td>
 </tr>
 <tr>
   <td>24. Sector E15 C/Antonio Bueno Vallejo, 11 con C/Pintor de Juanes, 16, Elche</td>
   <td class="text-right">4103,70</td>
   <td class="text-right">33</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">135.422,10</td>
 </tr>
 
@@ -447,7 +445,7 @@
 
   </div>
 </div>
-<div class="page">
+<div class="page page--last">
   <div class="page-top">
     <div class="page-header">
   <div class="page-header-left">
@@ -515,56 +513,56 @@
   <td>25. 5. BANDEJA VARILLA ZINCADA 200X100</td>
   <td class="text-right">2087,85</td>
   <td class="text-right">61</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">127.358,85</td>
 </tr>
 <tr>
   <td>26. Instalación de bandeja metálica de varilla zincada de 200x100, según memoria adjunta y planos. Totalmente instalado según normativa vigente y en correcto funcionamiento.</td>
   <td class="text-right">101,49</td>
   <td class="text-right">40</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">4059,60</td>
 </tr>
 <tr>
   <td>27. 9. BANDEJA VARILLA ZINCADA 150X60</td>
   <td class="text-right">493,84</td>
   <td class="text-right">1</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">493,84</td>
 </tr>
 <tr>
   <td>28. 48. INFRAESTRUCTURA - Instalación infraestructura según memoria adjunta y planos.</td>
   <td class="text-right">2142,71</td>
   <td class="text-right">38</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">81.422,98</td>
 </tr>
 <tr>
   <td>29. 36. PUNTO DE LUZ LED - Instalación punto de pantalla led 1.20cm 440 lúmenes, bajo tubo rígido.</td>
   <td class="text-right">1254,30</td>
   <td class="text-right">-1</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">-1254,30</td>
 </tr>
 <tr>
   <td>30. 37. PUNTO DE LUZ EMERGENCIA - Instalación punto de emergencia estanca de 300 lúmenes.</td>
   <td class="text-right">4294,49</td>
   <td class="text-right">54</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">231.902,46</td>
 </tr>
 <tr>
   <td>31. 42. BANDEJA PERFORADA PVC CON TAPA 300X60</td>
   <td class="text-right">2308,97</td>
   <td class="text-right">34</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">78.504,98</td>
 </tr>
 <tr>
   <td>32. 16. TUBO CORRUGADO DOBLE CAPA PVC 40mm - Instalación según memoria y planos.</td>
   <td class="text-right">138,46</td>
   <td class="text-right">54</td>
-  <td class="text-right">0,00</td>
+  <td class="text-right"></td>
   <td class="text-right">7476,84</td>
 </tr>
 

@@ -1,5 +1,5 @@
 import { getBrowser } from '../../browser.js';
-import { getContentBox, PAGE_SAFETY_PX } from '../../utils/pageSize.js';
+import { configurePdfPage } from '../../utils/pageSize.js';
 import { validateFactura } from './validate.js';
 import { prepareFactura } from './prepare.js';
 import {
@@ -18,15 +18,11 @@ export async function composeFactura(data, options = {}) {
   }
 
   const prepared = prepareFactura(data);
-  const contentBox = getContentBox(options);
   const browser = await getBrowser();
   const page = await browser.newPage();
 
   try {
-    await page.setViewport({
-      width: Math.ceil(contentBox.pageWidthPx),
-      height: Math.ceil(contentBox.pageHeightPx - PAGE_SAFETY_PX),
-    });
+    await configurePdfPage(page, options);
 
     await measureFacturaLayout(page, prepared, options);
 

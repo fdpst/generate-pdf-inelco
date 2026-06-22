@@ -3,6 +3,7 @@ FROM node:20-bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
     chromium \
     fonts-liberation \
+    fonts-dejavu-core \
     fonts-noto-color-emoji \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*

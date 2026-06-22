@@ -1,4 +1,5 @@
 import { getBrowser, resetBrowser, isRecoverableError } from './browser.js';
+import { configurePdfPage, waitForPdfLayout } from './utils/pageSize.js';
 
 const PAPER_FORMATS = new Set([
   'A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6',
@@ -37,12 +38,14 @@ async function renderPdfOnce(html, options, timeoutMs) {
   try {
     page.setDefaultTimeout(timeoutMs);
 
+    await configurePdfPage(page, options);
+
     await page.setContent(html, {
       waitUntil: 'load',
       timeout: timeoutMs,
     });
 
-    await page.evaluate(() => document.fonts?.ready);
+    await waitForPdfLayout(page);
 
     const pdfOptions = normalizeOptions(options);
     const pdfBuffer = await page.pdf(pdfOptions);

@@ -58,8 +58,25 @@ export function getContentBox(options = {}) {
 }
 
 /** Margen de seguridad para que Chromium no parta la página a medias */
-export const PAGE_SAFETY_PX = 12;
+export const PAGE_SAFETY_PX = 16;
 
 export function getSafeContentHeight(contentHeightPx) {
   return Math.floor(contentHeightPx - PAGE_SAFETY_PX);
+}
+
+/** Viewport y media print alineados con page.pdf() (crítico en Docker/Linux). */
+export async function configurePdfPage(page, options = {}) {
+  const contentBox = getContentBox(options);
+  await page.setViewport({
+    width: Math.ceil(contentBox.pageWidthPx),
+    height: Math.ceil(contentBox.pageHeightPx - PAGE_SAFETY_PX),
+    deviceScaleFactor: 1,
+  });
+  await page.emulateMediaType('print');
+  return contentBox;
+}
+
+export async function waitForPdfLayout(page) {
+  await page.evaluate(() => document.fonts?.ready);
+  await page.emulateMediaType('print');
 }
