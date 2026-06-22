@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
+    "setup": "npx puppeteer browsers install chrome",
     "test:html": "node scripts/test-local.js",
     "test:data": "node scripts/test-data.js"
   },

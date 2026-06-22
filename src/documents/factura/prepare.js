@@ -12,7 +12,7 @@ function prepareLinea(linea) {
     ...linea,
     precio_fmt: isZero(linea.precio) ? '' : formatMoneyPlain(linea.precio),
     cantidad_fmt: isZero(linea.cantidad) ? '' : formatQty(linea.cantidad),
-    dcto_fmt: formatPct(linea.dcto ?? 0),
+    dcto_fmt: isZero(linea.dcto) ? '' : formatPct(linea.dcto),
     total_fmt: isZero(linea.total) ? '' : formatMoneyPlain(linea.total),
   };
 }
