@@ -12,8 +12,8 @@ const MAX_PAYLOAD_SIZE = parseInt(process.env.MAX_HTML_SIZE || String(5 * 1024 *
 const REQUEST_TIMEOUT = parseInt(process.env.PDF_SERVICE_TIMEOUT || '60', 10) * 1000;
 const MAX_CONCURRENT = parseInt(process.env.MAX_CONCURRENT || '5', 10);
 const RATE_LIMIT = parseInt(process.env.RATE_LIMIT || '60', 10);
-const VERSION = '1.1.0';
-const BUILD_ID = '2026-06-22-header-page-fix';
+const VERSION = '1.1.1';
+const BUILD_ID = '2026-06-22-v2-header-fix';
 
 const app = express();
 const limitConcurrency = createConcurrencyLimiter(MAX_CONCURRENT);

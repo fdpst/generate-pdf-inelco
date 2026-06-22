@@ -71,7 +71,20 @@ export const FACTURA_STYLES = `
     break-inside: avoid;
   }
   .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
     margin-bottom: 12px;
+  }
+  .page-header-left {
+    flex: 1 1 50%;
+    min-width: 0;
+  }
+  .page-header-logo {
+    flex: 0 0 auto;
+    max-width: 45%;
+    text-align: center;
   }
   .page-header h3 {
     margin: 0;
@@ -80,7 +93,7 @@ export const FACTURA_STYLES = `
   .page-header .logo {
     display: block;
     width: auto;
-    max-width: 300px;
+    max-width: 100%;
     max-height: 72px;
     height: auto;
     object-fit: contain;
@@ -188,6 +201,12 @@ export function buildDocumentStyles(options = {}) {
       width: ${pageWidth};
       height: calc(${pageHeight} - ${pageHeightSafetyMm}mm);
       padding: ${mt} ${mr} ${mb} ${ml};
+    }
+    @media print {
+      .page {
+        page-break-inside: avoid;
+        break-inside: avoid-page;
+      }
     }
   `;
 }
