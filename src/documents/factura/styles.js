@@ -38,11 +38,9 @@ export const FACTURA_STYLES = `
   }
   .page-bottom {
     flex-shrink: 0;
+    margin-top: auto;
     background: #fff;
     padding-top: 12px;
-  }
-  .page--last .page-bottom {
-    margin-top: auto;
   }
   .text-center { text-align: center; }
   .text-left { text-align: left; }

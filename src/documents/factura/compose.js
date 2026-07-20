@@ -4,7 +4,7 @@ import { validateFactura } from './validate.js';
 import { prepareFactura } from './prepare.js';
 import {
   measureFacturaLayout,
-  paginateLineasWithProbe,
+  paginateLineasByHeights,
   buildFinalHtml,
 } from './measure.js';
 
@@ -24,9 +24,8 @@ export async function composeFactura(data, options = {}) {
   try {
     await configurePdfPage(page, options);
 
-    await measureFacturaLayout(page, prepared, options);
-
-    const pages = await paginateLineasWithProbe(page, prepared, options);
+    const { metrics, contentBox } = await measureFacturaLayout(page, prepared, options);
+    const pages = paginateLineasByHeights(prepared, metrics, contentBox);
 
     return buildFinalHtml(prepared, pages, options);
   } finally {
