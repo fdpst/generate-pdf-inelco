@@ -39,7 +39,7 @@ export const FACTURA_STYLES = `
   .page-bottom {
     flex-shrink: 0;
     background: #fff;
-    padding-top: 8px;
+    padding-top: 12px;
   }
   .page--last .page-bottom {
     margin-top: auto;
@@ -174,7 +174,8 @@ export const FACTURA_STYLES = `
     padding-top: 8px;
   }
   .obra-line {
-    margin-bottom: 10px;
+    margin-top: 10px;
+    margin-bottom: 4px;
     font-size: 12px;
     font-weight: bold;
   }
