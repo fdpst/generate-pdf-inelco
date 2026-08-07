@@ -12,10 +12,10 @@ const MAX_PAYLOAD_SIZE = parseInt(process.env.MAX_HTML_SIZE || String(5 * 1024 *
 const REQUEST_TIMEOUT = parseInt(process.env.PDF_SERVICE_TIMEOUT || '60', 10) * 1000;
 const MAX_CONCURRENT = parseInt(process.env.MAX_CONCURRENT || '5', 10);
 const RATE_LIMIT = parseInt(process.env.RATE_LIMIT || '60', 10);
-const VERSION = '1.1.4';
-const BUILD_ID = '2026-07-20-height-pack-v1';
+const VERSION = '1.1.5';
+const BUILD_ID = '2026-08-07-thousands-dot';
 /** Cambia al tocar lógica de negocio (prepare, estilos, etc.) para verificar despliegue real */
-const CODE_TAG = 'height-pack-v1';
+const CODE_TAG = 'thousands-dot-v1';
 
 const app = express();
 const limitConcurrency = createConcurrencyLimiter(MAX_CONCURRENT);
