@@ -18,8 +18,8 @@ export const FACTURA_STYLES = `
     overflow: hidden;
     page-break-after: always;
     break-after: page;
-    page-break-inside: avoid;
-    break-inside: avoid-page;
+    /* NO break-inside:avoid aquí: Chromium deja páginas en blanco
+       si el bloque .page es casi tan alto como el folio A4. */
   }
   .page:last-child {
     page-break-after: auto;

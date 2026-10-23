@@ -27,7 +27,8 @@ function normalizeOptions(options = {}) {
       left: '0',
     },
     printBackground: true,
-    preferCSSPageSize: true,
+    // false: Chromium usa format A4; evita hojas en blanco con .page de altura fija
+    preferCSSPageSize: false,
   };
 }
 

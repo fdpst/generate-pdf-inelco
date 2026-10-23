@@ -57,8 +57,8 @@ export function getContentBox(options = {}) {
   };
 }
 
-/** Margen de seguridad para que Chromium no parta la página a medias */
-export const PAGE_SAFETY_PX = 16;
+/** Margen de seguridad para que Chromium no deje páginas en blanco */
+export const PAGE_SAFETY_PX = 28;
 
 export function getSafeContentHeight(contentHeightPx) {
   return Math.floor(contentHeightPx - PAGE_SAFETY_PX);
