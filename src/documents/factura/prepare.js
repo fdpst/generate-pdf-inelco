@@ -7,12 +7,21 @@ function isZero(value) {
   return Number(value) === 0;
 }
 
+// Columna "% Dto": el porcentaje de descuento de la línea (dcto_pct).
+// Laravel envía en "dcto" el importe en €; solo se usa si no llega dcto_pct (datos antiguos).
+function descuentoLinea(linea) {
+  if (linea.dcto_pct !== undefined && linea.dcto_pct !== null && linea.dcto_pct !== '') {
+    return isZero(linea.dcto_pct) ? '' : `${formatPct(linea.dcto_pct)} %`;
+  }
+  return isZero(linea.dcto) ? '' : formatPct(linea.dcto);
+}
+
 function prepareLinea(linea) {
   return {
     ...linea,
     precio_fmt: isZero(linea.precio) ? '' : formatMoneyPlain(linea.precio),
     cantidad_fmt: isZero(linea.cantidad) ? '' : formatQty(linea.cantidad),
-    dcto_fmt: isZero(linea.dcto) ? '' : formatPct(linea.dcto),
+    dcto_fmt: descuentoLinea(linea),
     total_fmt: isZero(linea.total) ? '' : formatMoneyPlain(linea.total),
   };
 }
